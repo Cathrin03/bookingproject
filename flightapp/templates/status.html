@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<h2 class="text-center mt-4">My Bookings</h2>
+
+<div class="table-responsive mt-3">
+  <table class="table table-bordered" style="background-color: white;">
+    <thead class="thead-light">
+      <tr>
+        <th>Flight</th>
+        <th>Source</th>
+        <th>Destination</th>
+        <th>Seats Booked</th>
+        <th>Departure Date & Time</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.flight.name }}</td>
+        <td>{{ booking.flight.origin }}</td>
+        <td>{{ booking.flight.destination }}</td>
+        <td>{{ booking.seat_count }}</td>
+        <td>{{ booking.booking_date }}</td>
+        <td>
+          {% if booking.is_approved %}
+            ✅ Approved
+          {% else %}
+            ⏳ Pending
+          {% endif %}
+        </td>
+        <td>
+          <a href="{% url 'cancel' booking.id %}" class="btn btn-sm btn-danger">Cancel</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" class="text-center">No bookings found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<a href="{% url 'home' %}" class="btn btn-secondary mt-3">← Back to Home</a>
+{% endblock %}

@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flight Reservation System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --primary-color: #0061A8;      /* Calm airline blue */
+            --accent-color: #003459;       /* Dark navy accent */
+            --secondary-color: #E3F2FD;    /* Soft background blue */
+            --button-color: #00A6FB;       /* Sky blue for CTAs */
+        }
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.content-wrapper {
+    flex: 1;  /* this makes footer stay at bottom when content is short */
+}
+
+footer {
+    text-align: center;
+    color: white;
+    padding: 15px 0;
+    background: var(--accent-color);
+}
+
+/* background image with overlay */
+body {
+    position: relative;
+    background-size: cover;
+    z-index: 0;
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("{% static 'images.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    opacity: 0.6;         /* <-- set transparency here */
+    z-index: -1;
+}
+
+/* make content appear above overlay */
+.content-wrapper,
+.navbar,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+        .navbar {
+            background-color: var(--accent-color) !important;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+            color: #FFD60A !important;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: var(--button-color);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0284C7;
+        }
+
+        h1, h2, h3 {
+            color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 15px 0;
+            background: var(--accent-color);
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🛫 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}">✈️ AirBook</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home' %}">Home</a>
+                        </li>
+
+                        {% if not user.is_staff %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'status' %}">My Bookings</a>
+                            </li>
+                        {% endif %}
+
+                        {% if user.is_staff %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'cashier' %}">💼 Cashier Panel</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'add_flight' %}">➕ Add Flight</a>
+                            </li>
+                        {% endif %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'register' %}">Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 💬 Flash messages + Page content -->
+    <div class="container mt-4 mb-5 content-wrapper">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        © 2025 AirBook — Smart Flight Reservation System
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

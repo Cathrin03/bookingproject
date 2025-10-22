@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Add Flight{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h3 class="text-center mb-4">🛫 Add New Flight</h3>
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary w-100">Add Flight</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Align labels and inputs nicely for form.as_p */
+form p {
+    display: flex;
+    flex-direction: column; /* vertical stacking */
+    gap: 5px;              /* space between label and input */
+    margin-bottom: 15px;   /* space between fields */
+}
+
+form label {
+    font-weight: 500;
+    color: #003459;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+</style>
+{% endblock %}

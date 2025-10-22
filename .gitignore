@@ -1,0 +1,21 @@
+# Byte-compiled Python files
+*.pyc
+__pycache__/
+
+# Local database
+db.sqlite3
+
+# Virtual environment
+venv/
+*.env
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Django static files
+/staticfiles/

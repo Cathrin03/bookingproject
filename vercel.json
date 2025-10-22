@@ -1,0 +1,16 @@
+{
+  "builds": [
+    {
+      "src": "flightproject/wsgi.py",
+      "use": "@vercel/python",
+      "config": {"maxLamdaSize":"15mb","runtime": "python3.13.5"}
+    }
+
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "flightproject/wsgi.py"
+    }
+  ]
+}
